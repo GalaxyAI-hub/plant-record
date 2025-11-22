@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* 莫兰迪色系变量 */
+  --morandi-green: #a8b5a0;
+  --morandi-blue: #9db4c4;
+  --morandi-pink: #d4a5a5;
+  --morandi-beige: #d4c5a9;
+  --morandi-gray: #b8b5b0;
+  --morandi-light-green: #c8d2c2;
+  --morandi-light-blue: #b8c9d4;
+  --morandi-light-pink: #e8c5c5;
+  --morandi-light-beige: #e8d9c5;
+  --morandi-white: #fafafa;
+  --morandi-light-gray: #f5f5f5;
+  --morandi-dark-gray: #666666;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--morandi-light-beige) 0%, var(--morandi-light-pink) 100%);
+  background-attachment: fixed;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--morandi-light-gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--morandi-gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--morandi-dark-gray);
+}
+
+/* 按钮基础样式 */
+.btn-primary {
+  @apply bg-morandi-green hover:bg-morandi-light-green text-white font-medium py-2 px-4 rounded-xl transition-all duration-200 shadow-soft hover:shadow-soft-hover;
+}
+
+.btn-secondary {
+  @apply bg-morandi-blue hover:bg-morandi-light-blue text-white font-medium py-2 px-4 rounded-xl transition-all duration-200 shadow-soft hover:shadow-soft-hover;
+}
+
+.btn-accent {
+  @apply bg-morandi-pink hover:bg-morandi-light-pink text-white font-medium py-2 px-4 rounded-xl transition-all duration-200 shadow-soft hover:shadow-soft-hover;
+}
+
+/* 卡片基础样式 */
+.card {
+  @apply bg-white/80 backdrop-blur-sm rounded-2xl shadow-soft border border-white/20 p-6 transition-all duration-200;
+}
+
+.card-hover {
+  @apply hover:shadow-soft-hover hover:-translate-y-1;
+}
+
+/* 输入框样式 */
+.input-field {
+  @apply w-full px-4 py-3 bg-morandi-white border-2 border-morandi-light-gray rounded-xl focus:border-morandi-green focus:outline-none transition-colors duration-200;
+}
+
+/* 动画类 */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-bounce-soft {
+  animation: bounceSoft 0.6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounceSoft {
+  0%, 100% { transform: translateY(-5%); }
+  50% { transform: translateY(0); }
+}
